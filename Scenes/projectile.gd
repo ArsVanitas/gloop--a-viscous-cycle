@@ -1,12 +1,14 @@
 extends Area2D
+class_name ProjectileBase
 
 @export var speed : int = 500
 @export var attack_range : int
 
 var direction : Vector2
-var distance : int = 0
+var distance : float = 0
 
 func _physics_process(delta: float) -> void:
+	
 	direction = Vector2.RIGHT.rotated(rotation)
 	position += direction * speed * delta
 	distance += speed * delta

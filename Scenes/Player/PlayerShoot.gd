@@ -20,11 +20,10 @@ func Enter():
 	shoot()
 	if Input.is_action_pressed("shoot") and fsm.can_shoot:
 		shoot()
-		await animator.animation_finished
-	
-	if Input.is_action_just_released("shoot"):
-		await animator.animation_finished
-		state_transition.emit(self, fsm.idle)
+	#
+	#if Input.is_action_just_released("shoot"):
+		#await animator.animation_finished
+		#state_transition.emit(self, fsm.idle)
 
 func Update(delta):
 	if (player.crosshair.global_position.x - player.global_position.x) < 0:
@@ -36,7 +35,7 @@ func Update(delta):
 	
 	if Input.is_action_pressed("shoot") and fsm.can_shoot:
 		shoot()
-		await animator.animation_finished
+		#await animator.animation_finished
 	
 	if Input.is_action_just_released("shoot"):
 		await animator.animation_finished
@@ -58,3 +57,6 @@ func shoot():
 	shoot_timer.start()
 	await shoot_timer.timeout
 	fsm.can_shoot = true
+
+func Exit():
+	pass

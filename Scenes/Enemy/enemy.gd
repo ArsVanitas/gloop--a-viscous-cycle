@@ -48,8 +48,7 @@ func _ready() -> void:
 	size = GlobalEnemyStats.size
 	shooting_cd.wait_time = (0.5 / GlobalEnemyStats.attack_speed)
 
-
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if velocity.x < 0 or (%CrosshairMark.global_position.x - global_position.x) < 0:
 		$EnemySprite.flip_h = true
 		#$Slash.flip_h = true

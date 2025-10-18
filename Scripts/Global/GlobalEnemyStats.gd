@@ -7,13 +7,13 @@ var stat = GlobalPlayerStats.PlayerStat
 static var max_hp : int = 100
 static var health : int = 100
 static var defense : int = 10
-static var move_speed : int = 100
+static var move_speed : int = 600
 static var size : float = 1
 
 static var ranged_damage : int = 5
 static var attack_range : int = 300
 static var attack_speed : float = 1.0
-static var melee_damage : int = 10
+static var melee_damage : int = 1
 
 static var can_dash : bool = false
 
@@ -26,13 +26,13 @@ func _ready() -> void:
 	max_hp = 100
 	health = 100
 	defense = 1
-	move_speed = 200
+	move_speed = 600
 	size = 1
 
 	ranged_damage = 5
 	attack_range = 300
 	attack_speed = 1
-	melee_damage = 20
+	melee_damage = 1
 	
 	evolution = 1
 
@@ -45,7 +45,7 @@ func update():
 			GlobalPlayerStats.PlayerStat.Health: max_hp = 100 + (50 * UPGRADES.count(GlobalPlayerStats.PlayerStat.Health))
 			GlobalPlayerStats.PlayerStat.RangedDamage: ranged_damage = 5 + (5 * UPGRADES.count(GlobalPlayerStats.PlayerStat.RangedDamage))
 			GlobalPlayerStats.PlayerStat.Defense: defense = 1 + (0.5 * UPGRADES.count(GlobalPlayerStats.PlayerStat.Defense))
-			GlobalPlayerStats.PlayerStat.MoveSpeed: move_speed = 100 + (50 * UPGRADES.count(GlobalPlayerStats.PlayerStat.MoveSpeed))
+			GlobalPlayerStats.PlayerStat.MoveSpeed: move_speed = 600 + (50 * UPGRADES.count(GlobalPlayerStats.PlayerStat.MoveSpeed))
 			GlobalPlayerStats.PlayerStat.AttackRange: attack_range = 300 + (50 * UPGRADES.count(GlobalPlayerStats.PlayerStat.AttackRange))
 			GlobalPlayerStats.PlayerStat.AttackSpeed: attack_speed = 1.0 + (0.5 * UPGRADES.count(GlobalPlayerStats.PlayerStat.AttackSpeed))
 			GlobalPlayerStats.PlayerStat.MeleeDamage: melee_damage = 10 + (5 * UPGRADES.count(GlobalPlayerStats.PlayerStat.MeleeDamage))

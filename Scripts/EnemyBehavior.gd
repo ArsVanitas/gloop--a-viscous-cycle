@@ -10,6 +10,7 @@ class_name EnemyBehavior
 var player : Player
 @onready var pivot = %CrosshairMark
 
+
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("Player")
 	for child in get_children():
@@ -18,31 +19,32 @@ func _ready() -> void:
 	init_state.Enter()
 	current_state = init_state
 	
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	pivot.look_at(player.position)
 	current_state.Update(delta)
-	if body.velocity.length() > 0:
-		animator.play("walk")
-	else:
-		animator.play("idle")
+	#if body.velocity.length() > 0:
+		#animator.play("walk")
+	#else:
+		#animator.play("idle")
 
 func change_state(old_state : State, new_state : State):
 	old_state.Exit()
 	new_state.Enter()
 	current_state = new_state
-	print("Enemy State: ", current_state)
+	#print("Enemy State: ", current_state)
+	$"../Label".text = str(current_state)
 
-func _on_detection_range_body_entered(body: Player) -> void:
-	if body.is_in_group("Player"):
-		%ShootingCD.start()
-		%ShootingCD.autostart = true
-		change_state(current_state, %Attack)
-
-func _on_detection_range_body_exited(body: Player) -> void:
-	if body.is_in_group("Player"):
-		%ShootingCD.stop()
-		%ShootingCD.autostart = false
-		change_state(current_state, %Idle)
+#func _on_detection_range_body_entered(_body: Player) -> void:
+	#if body.is_in_group("Player"):
+		##%ShootingCD.start()
+		##%ShootingCD.autostart = true
+		#change_state(current_state, %Attack)
+#
+#func _on_detection_range_body_exited(_body: Player) -> void:
+	#if body.is_in_group("Player"):
+		#%ShootingCD.stop()
+		#%ShootingCD.autostart = false
+		#change_state(current_state, %Idle)
 
 func _on_enemy_health_depleted() -> void:
 	death.Enter()

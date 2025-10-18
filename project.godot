@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Gloop: A Viscous Cycle"
 run/main_scene="uid://c51t5045ekoyl"
-config/features=PackedStringArray("4.4", "Forward Plus")
+config/features=PackedStringArray("4.5", "Forward Plus")
 boot_splash/image="uid://4vnxcfy0ttfn"
 config/icon="uid://b20mv0h82357q"
 
@@ -27,6 +27,7 @@ GameManager="*res://Scripts/Global/GameManager.gd"
 
 window/size/viewport_width=640
 window/size/viewport_height=360
+window/size/always_on_top=true
 window/stretch/mode="viewport"
 
 [editor]

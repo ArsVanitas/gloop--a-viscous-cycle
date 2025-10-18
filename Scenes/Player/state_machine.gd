@@ -27,7 +27,7 @@ func _ready() -> void:
 	current_state = initial_state
 	current_state.Enter()
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	current_state.Update(delta)
 
 func change_state(old_state : State, new_state : State):

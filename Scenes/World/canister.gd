@@ -9,15 +9,15 @@ signal upgrade_picked
 func _ready() -> void:
 	pass
 
-func upgrade(amount):
-	%UpgradeMenu.show_upgrade_menu(amount)
+func upgrade():
+	%UpgradeMenu.show_upgrade_menu()
 
 func canister_play(anim : String):
 	%AnimationPlayer.play(anim)
 
 func _on_canister_activated() -> void:
 	if can_touch:
-		upgrade(2)
+		upgrade()
 
 func _on_test_00_stage_clear() -> void:
 	canister_play("show")

@@ -14,19 +14,21 @@ func _ready() -> void:
 	hide()
 
 
-func show_upgrade_cards(amount):
+func show_upgrade_cards():
 	cards.shuffle()
 	cards[0].show()
 	cards[1].show()
+	cards[2].show()
 	GlobalEnemyStats.UPGRADES.append(cards[0].stat)
 	GlobalEnemyStats.UPGRADES.append(cards[1].stat)
-	print("Enemy: ", GlobalEnemyStats.UPGRADES)
+	GlobalEnemyStats.UPGRADES.append(cards[2].stat)
+	#print("Enemy: ", GlobalEnemyStats.UPGRADES)
 
-func show_upgrade_menu(amount):
+func show_upgrade_menu():
 	upgrade_time = true
 	get_tree().paused = true
 	show()
-	show_upgrade_cards(amount)
+	show_upgrade_cards()
 
 func hide_upgrade_menu():
 	hide()
@@ -37,8 +39,8 @@ func hide_upgrade_menu():
 	upgrade_picked.emit()
 	sfx_player.pitch_scale = randf_range(0.9, 1.1)
 	sfx_player.play()
-	print("Player: ", GlobalPlayerStats.UPGRADES)
-	print("Enemy: ", GlobalEnemyStats.UPGRADES)
+	#print("Player: ", GlobalPlayerStats.UPGRADES)
+	#print("Enemy: ", GlobalEnemyStats.UPGRADES)
 	GlobalEnemyStats.update()
 	GlobalPlayerStats.check_set()
 
@@ -52,6 +54,7 @@ func _on_hp_pressed() -> void:
 func _on_def_pressed() -> void:
 	GlobalPlayerStats.UPGRADES.append(GlobalPlayerStats.PlayerStat.Defense)
 	GlobalEnemyStats.UPGRADES.erase(GlobalPlayerStats.PlayerStat.Defense)
+	@warning_ignore("narrowing_conversion")
 	GlobalPlayerStats.defense += 0.1
 	hide_upgrade_menu()
 
